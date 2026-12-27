@@ -1,0 +1,9 @@
+parameters:
+    level: 9
+    checkMissingOverrideMethodAttribute: true
+    paths:
+        - src
+        - tests
+    excludePaths:
+        # The fixture project the probe rule reads
+        - tests/data

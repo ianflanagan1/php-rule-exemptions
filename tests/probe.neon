@@ -1,0 +1,29 @@
+# A rule package's rules.neon, as README.md gives it, and the list a preset would set
+parameters:
+    probe:
+        ownTests:
+            'Fixture\Money': "the class is declared"
+            'Fixture\Money::parse()': "the method is declared"
+            'Fixture\Money::renamed()': "the class no longer declares the method"
+            'Fixture\SubMoney::parse()': "the method is Money's, which the class only inherits"
+            'Fixture\Removed::parse()': "no analysed file declares the class"
+
+parametersSchema:
+    probe: structure([
+        ownTests: arrayOf(string(), string())
+    ])
+
+services:
+    probeOwnTests:
+        class: IanFlanagan\PhpstanExemptions\OwnTests
+        arguments:
+            reasons: %probe.ownTests%
+            projectDirectory: %currentWorkingDirectory%
+        autowired: false
+    -
+        class: IanFlanagan\PhpstanExemptions\OutdatedOwnTestsRule
+        arguments:
+            exempt: @probeOwnTests
+            parameter: probe.ownTests
+        tags:
+            - phpstan.rules.rule

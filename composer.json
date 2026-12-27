@@ -1,0 +1,36 @@
+{
+    "name": "ianflanagan1/phpstan-exemptions",
+    "description": "One form of exemption list for custom PHPStan rules: which declarations a rule doesn't report on, why, and where that holds",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["phpstan", "phpstan-rule", "static analysis"],
+    "authors": [
+        {
+            "name": "Ian Flanagan"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "phpstan/phpstan": "^2.1"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.32",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "IanFlanagan\\PhpstanExemptions\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "IanFlanagan\\PhpstanExemptions\\Tests\\": "tests/"
+        },
+        "classmap": [
+            "tests/data/"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
