@@ -59,7 +59,7 @@ final readonly class OwnTests
             $this->entries,
             static fn (Entry $entry): bool => $entry->class === strtolower($class->getName())
                 && $entry->method !== null
-                && !self::declares($class, $entry->method),
+                && !Entry::isDeclared($class, $entry->method),
         ));
     }
 
@@ -82,11 +82,5 @@ final readonly class OwnTests
         $directories = ProjectDirectories::of($this->projectDirectory);
 
         return $directories->holdCode($class->getFileName() ?? '') && $directories->holdTest($file);
-    }
-
-    private static function declares(ClassReflection $class, string $method): bool
-    {
-        return $class->hasNativeMethod($method)
-            && $class->getNativeMethod($method)->getDeclaringClass()->getName() === $class->getName();
     }
 }

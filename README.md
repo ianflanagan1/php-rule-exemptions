@@ -26,7 +26,22 @@ An entry reaches only what it names. One for a class covers neither its methods 
 
 An `OwnTests` entry holds only in the tests of the project that declares the name, which its `composer.json` tells: the declaration is in a directory of `autoload.psr-4`, and the report is in a directory of `autoload-dev.psr-4`. A directory in both counts as code, and so does a trait outside the tests that a test uses. Everywhere else the rule reports as if there were no entry.
 
-There is no list for code outside tests. When an exemption first needs one, add a class beside `OwnTests` that says where it holds. An entry for code outside tests would stay in force when the code changes, so it would need to hold for only the code that was approved, such as by a hash of it.
+## Approved code
+
+Some rules keep something out of all code but one class, such as a rule against reading the clock, which only the adapter behind a `Clock` port may do. `ApprovedCode` lists the methods whose own code may do it:
+
+```neon
+parameters:
+    noExample:
+        approvedCode:
+            'App\SystemClock::now()':
+                reason: "the one place that reads the clock"
+                hash: 'b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c'
+```
+
+An entry names a method, never a class. It holds in that method's code, closures included, but not in a subclass's override, an anonymous class inside the method, or a trait's method.
+
+The hash is of the code in the method's file, without comments and white space. An entry holds only while the file has that hash, so approving a method approves the code that was read, and not whatever the method says later. When the code changes, `OutdatedApprovedCodeRule` reports the class and gives the new hash. To get the first hash, add the entry with an empty one.
 
 ## Who can add an entry
 
@@ -89,6 +104,33 @@ services:
 - **`OutdatedOwnTestsRule`** reports an entry for a method its class no longer declares, on the class, as `exemptions.outdated`. An entry for a class that was renamed or removed isn't found; it exempts nothing.
 
 PHPStan must run from the project's root, where its `composer.json` is.
+
+A rule that takes a list of approved code asks `$this->exempt->covers($scope)`, and its `rules.neon` registers the list the same way:
+
+```neon
+parameters:
+    noExample:
+        approvedCode: []
+
+parametersSchema:
+    noExample: structure([
+        approvedCode: arrayOf(structure([reason: string(), hash: string()]), string())
+    ])
+
+services:
+    noExampleApprovedCode:
+        class: IanFlanagan\PhpstanExemptions\ApprovedCode
+        arguments:
+            approvals: %noExample.approvedCode%
+        autowired: false
+    -
+        class: IanFlanagan\PhpstanExemptions\OutdatedApprovedCodeRule
+        arguments:
+            exempt: @noExampleApprovedCode
+            parameter: noExample.approvedCode
+        tags:
+            - phpstan.rules.rule
+```
 
 Give a rule the argument when it first needs an entry, not before.
 

@@ -1,6 +1,6 @@
 # phpstan-exemptions
 
-A library, published as a Composer package, that holds the list of classes and methods a custom PHPStan rule doesn't report on, in one form for every rule. Its only rule, `OutdatedOwnTestsRule`, reports entries that are out of date.
+A library, published as a Composer package, that holds the lists of classes and methods a custom PHPStan rule doesn't report on, in one form for every rule. `OwnTests` is for a project's own tests, and `ApprovedCode` for the one class that may do what a rule keeps out of all other code. Its only rules, `OutdatedOwnTestsRule` and `OutdatedApprovedCodeRule`, report entries that are out of date.
 
 ## Checks
 
@@ -25,6 +25,7 @@ Run each as `devbox run -- task <name>`:
 
 - `tests/ProbeRule.php` is a test-only rule that reports every static call not exempt, so a fixture line with no expected error states that it is.
 - `tests/data/project/` is a small project the probe reads, with its own `composer.json`, code, tests and `vendor/`.
+- `tests/ApprovedProbeRule.php` is the same for `ApprovedCode`, and reads `tests/data/approved/`. The two `.php.txt` files there are copies of `SystemClock.php`, one laid out differently and one with a token changed: change them with it.
 - `tests/probe.neon` registers the list as README.md tells a rule package to; change both together.
 
 A rule built on it takes the list from a PHPStan parameter and offers no other way to add an entry: no comment, attribute or tag. The PHP preset holds every list, in `config/exemptions.neon`.

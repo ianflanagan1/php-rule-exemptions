@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace IanFlanagan\PhpstanExemptions;
 
 use InvalidArgumentException;
+use PHPStan\Reflection\ClassReflection;
 
 /**
  * One entry of a list: the class or method exempt, in lower case, since PHP ignores the case of
@@ -42,5 +43,14 @@ final readonly class Entry
             isset($parts['method']) ? strtolower($parts['method']) : null,
             $name,
         );
+    }
+
+    /**
+     * Whether the class declares the method itself, rather than inherits it or lacks it
+     */
+    public static function isDeclared(ClassReflection $class, string $method): bool
+    {
+        return $class->hasNativeMethod($method)
+            && $class->getNativeMethod($method)->getDeclaringClass()->getName() === $class->getName();
     }
 }
