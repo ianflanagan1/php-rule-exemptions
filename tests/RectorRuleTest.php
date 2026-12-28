@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanExemptions\Tests;
+namespace IanFlanagan\PhpRuleExemptions\Tests;
 
 use PHPUnit\Framework\TestCase;
 

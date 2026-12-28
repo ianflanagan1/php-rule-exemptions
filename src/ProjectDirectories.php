@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanExemptions;
+namespace IanFlanagan\PhpRuleExemptions;
 
 /**
  * Where a project keeps its code and its tests, as its composer.json says: the directories of

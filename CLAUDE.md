@@ -1,4 +1,4 @@
-# phpstan-exemptions
+# php-rule-exemptions
 
 A library, published as a Composer package, that holds the lists of classes and methods a custom PHPStan or Rector rule leaves alone, in one form for every rule. `OwnTests` is for a project's own tests, `ApprovedCode` for the one class that may do what a rule keeps out of all other code, and `ApprovedDeclarations` for a class or method whose declaration may be as a rule would not have it. Its only rules, `OutdatedOwnTestsRule`, `OutdatedApprovedCodeRule` and `OutdatedApprovedDeclarationsRule`, are PHPStan's, and report entries that are out of date, a Rector rule's too.
 
@@ -34,6 +34,6 @@ Run each as `devbox run -- task <name>`:
 
 A PHPStan rule built on it takes the list from a PHPStan parameter, and a Rector rule from its configuration. Neither offers any other way to add an entry: no comment, attribute or tag. The PHP preset holds every list, a PHPStan rule's in `config/exemptions.neon`. No Rector rule takes a list yet.
 
-Parallel agent sessions each work in a slot of the agent worktree pool (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by `.config/agent-worktrees.toml`. A slot is at `~/agent-worktrees/php/phpstan-exemptions/slot-NN`, so a path to anything outside the repository must not be relative.
+Parallel agent sessions each work in a slot of the agent worktree pool (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by `.config/agent-worktrees.toml`. A slot is at `~/agent-worktrees/php/php-rule-exemptions/slot-NN`, so a path to anything outside the repository must not be relative.
 
 @~/projects/go/agent-worktrees/AGENT.md

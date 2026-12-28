@@ -15,13 +15,13 @@ parametersSchema:
 
 services:
     probeOwnTests:
-        class: IanFlanagan\PhpstanExemptions\OwnTests
+        class: IanFlanagan\PhpRuleExemptions\OwnTests
         arguments:
             reasons: %probe.ownTests%
             projectDirectory: %currentWorkingDirectory%
         autowired: false
     -
-        class: IanFlanagan\PhpstanExemptions\OutdatedOwnTestsRule
+        class: IanFlanagan\PhpRuleExemptions\OutdatedOwnTestsRule
         arguments:
             exempt: @probeOwnTests
             parameter: probe.ownTests

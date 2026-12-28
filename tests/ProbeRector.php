@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanExemptions\Tests;
+namespace IanFlanagan\PhpRuleExemptions\Tests;
 
-use IanFlanagan\PhpstanExemptions\ApprovedCode;
-use IanFlanagan\PhpstanExemptions\ApprovedDeclarations;
-use IanFlanagan\PhpstanExemptions\OwnTests;
+use IanFlanagan\PhpRuleExemptions\ApprovedCode;
+use IanFlanagan\PhpRuleExemptions\ApprovedDeclarations;
+use IanFlanagan\PhpRuleExemptions\OwnTests;
 use Override;
 use PhpParser\Modifiers;
 use PhpParser\Node;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanExemptions\Tests;
+namespace IanFlanagan\PhpRuleExemptions\Tests;
 
-use IanFlanagan\PhpstanExemptions\OutdatedApprovedDeclarationsRule;
+use IanFlanagan\PhpRuleExemptions\OutdatedApprovedDeclarationsRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;

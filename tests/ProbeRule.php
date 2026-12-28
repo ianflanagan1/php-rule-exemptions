@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanExemptions\Tests;
+namespace IanFlanagan\PhpRuleExemptions\Tests;
 
-use IanFlanagan\PhpstanExemptions\OwnTests;
+use IanFlanagan\PhpRuleExemptions\OwnTests;
 use Override;
 use PhpParser\Node;
 use PhpParser\Node\Expr\StaticCall;

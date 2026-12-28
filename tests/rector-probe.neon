@@ -11,24 +11,24 @@ parametersSchema:
 
 services:
     rectorProbeApprovedCode:
-        class: IanFlanagan\PhpstanExemptions\ApprovedCode
+        class: IanFlanagan\PhpRuleExemptions\ApprovedCode
         arguments:
             approvals: %rectorProbe.approvedCode%
         autowired: false
     -
-        class: IanFlanagan\PhpstanExemptions\OutdatedApprovedCodeRule
+        class: IanFlanagan\PhpRuleExemptions\OutdatedApprovedCodeRule
         arguments:
             exempt: @rectorProbeApprovedCode
             parameter: rectorProbe.approvedCode
         tags:
             - phpstan.rules.rule
     rectorProbeApprovedDeclarations:
-        class: IanFlanagan\PhpstanExemptions\ApprovedDeclarations
+        class: IanFlanagan\PhpRuleExemptions\ApprovedDeclarations
         arguments:
             reasons: %rectorProbe.approvedDeclarations%
         autowired: false
     -
-        class: IanFlanagan\PhpstanExemptions\OutdatedApprovedDeclarationsRule
+        class: IanFlanagan\PhpRuleExemptions\OutdatedApprovedDeclarationsRule
         arguments:
             exempt: @rectorProbeApprovedDeclarations
             parameter: rectorProbe.approvedDeclarations

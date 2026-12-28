@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanExemptions\Tests;
+namespace IanFlanagan\PhpRuleExemptions\Tests;
 
-use IanFlanagan\PhpstanExemptions\ApprovedCode;
-use IanFlanagan\PhpstanExemptions\CodeHash;
-use IanFlanagan\PhpstanExemptions\OutdatedApprovedCodeRule;
+use IanFlanagan\PhpRuleExemptions\ApprovedCode;
+use IanFlanagan\PhpRuleExemptions\CodeHash;
+use IanFlanagan\PhpRuleExemptions\OutdatedApprovedCodeRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;

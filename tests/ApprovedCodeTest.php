@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanExemptions\Tests;
+namespace IanFlanagan\PhpRuleExemptions\Tests;
 
-use IanFlanagan\PhpstanExemptions\ApprovedCode;
-use IanFlanagan\PhpstanExemptions\CodeHash;
+use IanFlanagan\PhpRuleExemptions\ApprovedCode;
+use IanFlanagan\PhpRuleExemptions\CodeHash;
 use InvalidArgumentException;
 use Override;
 use PHPStan\Rules\Rule;

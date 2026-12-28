@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanExemptions;
+namespace IanFlanagan\PhpRuleExemptions;
 
 use Override;
 use PhpParser\Node;

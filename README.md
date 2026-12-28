@@ -1,4 +1,4 @@
-# phpstan-exemptions
+# php-rule-exemptions
 
 A PHP library that gives custom PHPStan and Rector rules one form of exemption list: which classes and methods a rule leaves alone, why, and where that holds. It is the PHP counterpart of [go-analyzer-exemptions](https://github.com/ianflanagan1/go-analyzer-exemptions).
 
@@ -94,7 +94,7 @@ parametersSchema:
 
 services:
     noExampleOwnTests:
-        class: IanFlanagan\PhpstanExemptions\OwnTests
+        class: IanFlanagan\PhpRuleExemptions\OwnTests
         arguments:
             reasons: %noExample.ownTests%
             projectDirectory: %currentWorkingDirectory%
@@ -106,7 +106,7 @@ services:
         tags:
             - phpstan.rules.rule
     -
-        class: IanFlanagan\PhpstanExemptions\OutdatedOwnTestsRule
+        class: IanFlanagan\PhpRuleExemptions\OutdatedOwnTestsRule
         arguments:
             exempt: @noExampleOwnTests
             parameter: noExample.ownTests
@@ -133,12 +133,12 @@ parametersSchema:
 
 services:
     noExampleApprovedCode:
-        class: IanFlanagan\PhpstanExemptions\ApprovedCode
+        class: IanFlanagan\PhpRuleExemptions\ApprovedCode
         arguments:
             approvals: %noExample.approvedCode%
         autowired: false
     -
-        class: IanFlanagan\PhpstanExemptions\OutdatedApprovedCodeRule
+        class: IanFlanagan\PhpRuleExemptions\OutdatedApprovedCodeRule
         arguments:
             exempt: @noExampleApprovedCode
             parameter: noExample.approvedCode

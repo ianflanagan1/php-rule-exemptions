@@ -1,5 +1,5 @@
 {
-    "name": "ianflanagan1/phpstan-exemptions",
+    "name": "ianflanagan1/php-rule-exemptions",
     "description": "One form of exemption list for custom PHPStan and Rector rules: which declarations a rule leaves alone, why, and where that holds",
     "type": "library",
     "license": "MIT",
@@ -20,12 +20,12 @@
     },
     "autoload": {
         "psr-4": {
-            "IanFlanagan\\PhpstanExemptions\\": "src/"
+            "IanFlanagan\\PhpRuleExemptions\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IanFlanagan\\PhpstanExemptions\\Tests\\": "tests/"
+            "IanFlanagan\\PhpRuleExemptions\\Tests\\": "tests/"
         },
         "classmap": [
             "tests/data/"
