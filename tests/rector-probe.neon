@@ -1,0 +1,36 @@
+# A Rector rule package's rules.neon, as README.md gives it, and the lists a preset would set
+includes:
+    - rector-exemptions.php
+
+parametersSchema:
+    rectorProbe: structure([
+        ownTests: arrayOf(string(), string())
+        approvedCode: arrayOf(structure([reason: string(), hash: string()]), string())
+        approvedDeclarations: arrayOf(string(), string())
+    ])
+
+services:
+    rectorProbeApprovedCode:
+        class: IanFlanagan\PhpstanExemptions\ApprovedCode
+        arguments:
+            approvals: %rectorProbe.approvedCode%
+        autowired: false
+    -
+        class: IanFlanagan\PhpstanExemptions\OutdatedApprovedCodeRule
+        arguments:
+            exempt: @rectorProbeApprovedCode
+            parameter: rectorProbe.approvedCode
+        tags:
+            - phpstan.rules.rule
+    rectorProbeApprovedDeclarations:
+        class: IanFlanagan\PhpstanExemptions\ApprovedDeclarations
+        arguments:
+            reasons: %rectorProbe.approvedDeclarations%
+        autowired: false
+    -
+        class: IanFlanagan\PhpstanExemptions\OutdatedApprovedDeclarationsRule
+        arguments:
+            exempt: @rectorProbeApprovedDeclarations
+            parameter: rectorProbe.approvedDeclarations
+        tags:
+            - phpstan.rules.rule

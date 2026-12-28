@@ -50,24 +50,23 @@ final readonly class ApprovedCode
      */
     public function covers(Scope $scope): bool
     {
-        $method = $scope->getFunction();
-
-        // A trait's code isn't in the file that was approved, but in the trait's
-        if (!$method instanceof MethodReflection || $scope->isInTrait()) {
-            return false;
-        }
-
-        foreach ($this->entries as [$entry, $hash]) {
-            if (
-                $entry->class === strtolower($method->getDeclaringClass()->getName())
-                && $entry->method === strtolower($method->getName())
-                && $hash === CodeHash::of($scope->getFile())
-            ) {
+        foreach ($this->approvedHashes($scope) as $hash) {
+            if ($hash === CodeHash::of($scope->getFile())) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * Whether the list names the method whose code is in the scope, even if that code has changed
+     * since it was approved. It is for a rule that rewrites code, such as a Rector rule, which would
+     * otherwise rewrite approved code on its first change, before OutdatedApprovedCodeRule reports it.
+     */
+    public function names(Scope $scope): bool
+    {
+        return $this->approvedHashes($scope) !== [];
     }
 
     /**
@@ -93,5 +92,31 @@ final readonly class ApprovedCode
         }
 
         return $problems;
+    }
+
+    /**
+     * @return list<string> the hash of each entry for the method whose own code is in the scope
+     */
+    private function approvedHashes(Scope $scope): array
+    {
+        $method = $scope->getFunction();
+
+        // A trait's code isn't in the file that was approved, but in the trait's
+        if (!$method instanceof MethodReflection || $scope->isInTrait()) {
+            return [];
+        }
+
+        $hashes = [];
+
+        foreach ($this->entries as [$entry, $hash]) {
+            if (
+                $entry->class === strtolower($method->getDeclaringClass()->getName())
+                && $entry->method === strtolower($method->getName())
+            ) {
+                $hashes[] = $hash;
+            }
+        }
+
+        return $hashes;
     }
 }

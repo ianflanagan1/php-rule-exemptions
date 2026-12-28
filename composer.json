@@ -1,9 +1,9 @@
 {
     "name": "ianflanagan1/phpstan-exemptions",
-    "description": "One form of exemption list for custom PHPStan rules: which declarations a rule doesn't report on, why, and where that holds",
+    "description": "One form of exemption list for custom PHPStan and Rector rules: which declarations a rule leaves alone, why, and where that holds",
     "type": "library",
     "license": "MIT",
-    "keywords": ["phpstan", "phpstan-rule", "static analysis"],
+    "keywords": ["phpstan", "phpstan-rule", "rector", "rector-rule", "static analysis"],
     "authors": [
         {
             "name": "Ian Flanagan"
@@ -15,7 +15,8 @@
     },
     "require-dev": {
         "laravel/pint": "^1.32",
-        "phpunit/phpunit": "^12.5"
+        "phpunit/phpunit": "^12.5",
+        "rector/rector": "^2.8"
     },
     "autoload": {
         "psr-4": {
