@@ -34,6 +34,6 @@ Run each as `devbox run -- task <name>`:
 
 A PHPStan rule built on it takes the list from a PHPStan parameter, and a Rector rule from its configuration. Neither offers any other way to add an entry: no comment, attribute or tag. The PHP preset holds every list, a PHPStan rule's in `config/exemptions.neon`. No Rector rule takes a list yet.
 
-Parallel agent sessions each work in a slot of the worktree pool (`task pool:start`; see `~/projects/go/pool-worktrees/README.md`), configured by `.config/pool-worktrees.toml`. A slot is at `~/pool-worktrees/php/php-rule-exemptions/slot-NN`, so a path to anything outside the repository must not be relative.
+Parallel agent sessions each work in a pool worktree (see `~/projects/go/pool-worktrees/README.md`), so a path to anything outside the repository must not be relative.
 
 @~/projects/go/pool-worktrees/AGENT.md
