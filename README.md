@@ -61,7 +61,7 @@ An entry holds everywhere, for the declaration it names: one for a class covers 
 
 The list is an argument of the rule, which the rule's package takes from a PHPStan parameter or a Rector rule's configuration, and the preset that runs the rule sets it. A rule built on this library must offer no other way to add an entry: no comment, attribute or tag. So the code being analysed, and whoever writes it, can't exempt itself; an entry is a commit to the preset's repository.
 
-That holds as far as a project can't change the preset it runs, or give PHPStan settings of its own. While a preset is used from a local checkout, its files need protecting from whoever works on the project, who can also reach them through `vendor/`. Once it is published, the version a project's `composer.lock` pins is fixed, but a changed `composer.json` or task could still run other settings, as with any check.
+That holds as far as a project can't change the preset it runs, or give PHPStan settings of its own. While a preset is used from a local clone, its files need protecting from whoever works on the project, who can also reach them through `vendor/`. Once it is published, the version a project's `composer.lock` pins is fixed, but a changed `composer.json` or task could still run other settings, as with any check.
 
 ## Using it in a rule
 
@@ -214,7 +214,7 @@ devbox run -- task check   # PHP-CS-Fixer, PHPStan and PHPUnit, failing on any p
 
 Before each commit the hook runs `task pre-commit`, which formats with PHP-CS-Fixer, then runs PHPStan and PHPUnit. Stage everything first (`git add -A`): the hook refuses a commit that leaves changes unstaged or files untracked.
 
-To run parallel Claude Code sessions, each in its own worktree, start each with `task pool:start` from the repository root. That needs the pool-worktrees repository checked out at `~/projects/go/pool-worktrees`; the other tasks work without it.
+To run parallel Claude Code sessions, each in its own worktree, start each with `task pool:start` from the repository root. That needs the pool-worktrees repository cloned at `~/projects/go/pool-worktrees`; the other tasks work without it.
 
 ## License
 
